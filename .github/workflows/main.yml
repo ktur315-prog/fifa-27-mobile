@@ -4,8 +4,7 @@ name: Build FIFA 27 Android APK
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main]
 
 jobs:
   build:
@@ -15,10 +14,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
+      - name: Extract FIFA project
+        run: |
+          unzip -q FIFA-27-Android-APK-ready-project.zip -d extracted
+          test -f extracted/fifa/package.json
+          test -f extracted/fifa/src/main.tsx
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
@@ -27,23 +27,27 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: '21'
 
       - name: Install dependencies
-        run: bun install
+        working-directory: extracted/fifa
+        run: bun install --frozen-lockfile
 
       - name: Build game
+        working-directory: extracted/fifa
         run: bun run build
 
-      - name: Create Android project
+      - name: Add Android
+        working-directory: extracted/fifa
         run: bunx cap add android
 
       - name: Sync Android
+        working-directory: extracted/fifa
         run: bunx cap sync android
 
       - name: Build APK
+        working-directory: extracted/fifa/android
         run: |
-          cd android
           chmod +x gradlew
           ./gradlew assembleDebug
 
@@ -51,4 +55,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: FIFA-27-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: extracted/fifa/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
