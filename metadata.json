@@ -1,0 +1,6 @@
+{
+  "name": "FIFA 27 — Football Simulator",
+  "description": "Playable 3D football simulation game with skeletal rigged players, physics-driven ball dynamics, intelligent AI, career and tournament modes, and full desktop and mobile controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
