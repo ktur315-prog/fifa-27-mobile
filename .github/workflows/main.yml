@@ -31,8 +31,7 @@ jobs:
 
       - name: Install dependencies
         working-directory: extracted/fifa
-        run: bun install --frozen-lockfile
-
+        run: bun install
       - name: Build game
         working-directory: extracted/fifa
         run: bun run build
