@@ -32,9 +32,22 @@ jobs:
       - name: Install dependencies
         working-directory: extracted/fifa
         run: bun install
+
       - name: Build game
         working-directory: extracted/fifa
         run: bun run build
+
+      - name: Fix Capacitor configuration
+        working-directory: extracted/fifa
+        run: |
+          rm -f capacitor.config.ts
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.fifa27.football",
+            "appName": "FIFA 27",
+            "webDir": "dist"
+          }
+          EOF
 
       - name: Add Android
         working-directory: extracted/fifa
